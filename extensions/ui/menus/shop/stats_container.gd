@@ -12,7 +12,7 @@ extends "res://ui/menus/shop/stats_container.gd"
 
 const TM_REGISTRY_PATH := "/root/ModLoader/GriEd-TabManager"
 # Tab numbers handed to update_tab() for the extra tabs. Far above the game's
-# Tab enum (0, 1) and Mutation Log 1.0.x's own tab (2).
+# Tab enum (0, 1), so they don't collide with tabs other mods add on their own.
 const TM_FIRST_TAB := 100
 const TM_TAB_BUTTON_WIDTH := 52      # icon tab buttons
 const TM_ROW_ARROW_WIDTH := 26       # px, < > arrows of the tab row

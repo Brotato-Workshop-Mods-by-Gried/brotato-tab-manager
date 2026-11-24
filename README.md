@@ -94,9 +94,8 @@ Panels that never get an extra tab keep the game's row untouched.
 ## Notes
 
 - Everything the mod adds is prefixed `tm_` / `TM_`.
-- Extra tabs use tab numbers from 100 up, so they don't collide with the game's
-  `Tab` enum or Mutation Log 1.0.x's own tab (2).
+- Extra tabs use tab numbers from 100 up, far above the game's `Tab` enum
+  (0, 1), so they don't collide with tabs other mods may add on their own.
 - No save data: tabs are UI only; each mod saves its own state.
-- Mutation Log up to 1.0.8 has its own built-in tab code. Running it together
-  with Tab Manager is not supported yet; Mutation Log 1.1.0 will register
-  through Tab Manager when it is installed.
+- Mods that add their own tab buttons to the stats panel without Tab Manager
+  are not supported: both change the RB / LB (R1 / L1) tab cycling.

@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased] – First release
+## [1.0.0] - 2026-11-24 – First release
 - Registry in `mod_main.gd` (`/root/ModLoader/GriEd-TabManager`):
   `register_tab`, `unregister_tab`, `set_dot`, `get_dot`, `request_refresh`.
 - Solo: tab buttons after Primary / Secondary (icon or text), hover label,

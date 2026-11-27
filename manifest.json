@@ -1,7 +1,7 @@
 {
 	"name": "TabManager",
 	"namespace": "GriEd",
-	"version_number": "1.0.0",
+	"version_number": "1.0.1",
 	"description": "Base mod for extra tabs in the stats panel (shop, level-up screen, pause menu, end of run). Other mods register their tabs through it; in co-op the tabs become extra carousel pages. Adds nothing visible on its own.",
 	"website_url": "",
 	"dependencies": [],

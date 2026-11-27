@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased] – Fix: Stats panel keeps its width
+## [1.0.1] - 2026-11-27 – Fix: Stats panel keeps its width
 
 ### Changed
 - Tab content wider than the stats panel no longer widens the panel. Before,

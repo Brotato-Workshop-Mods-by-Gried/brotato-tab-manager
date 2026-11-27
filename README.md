@@ -46,7 +46,8 @@ func _ready() -> void:
 	})
 
 
-# container: empty VBoxContainer inside a ScrollContainer (right stick scrolls it)
+# container: empty VBoxContainer inside a ScrollContainer (right stick scrolls it).
+# Keep the content within the panel's width (wrap text, see "Content width").
 func _build(container: VBoxContainer, player_index: int) -> void:
 	var label := Label.new()
 	label.text = "Hello player %d" % (player_index + 1)
@@ -61,6 +62,15 @@ func _build(container: VBoxContainer, player_index: int) -> void:
 | `icon` | Without an icon the tab is a text button showing `label`. |
 | `dot` | `{ color = Color(...) }`, `{ texture = Texture or path }`, `{}` or `true` for the default red dot. |
 | `on_seen(player_index)` | Called while the tab is on screen and its dot is set. Clear the dot there (`set_dot(id, player_index, false)`). Without `on_seen`, Tab Manager clears the dot itself. |
+
+### Content width
+
+The stats panel keeps the game's width whatever a tab contains. Content that
+fits fills the width; content that is wider gets a horizontal scroll bar
+(right stick left / right, Shift + mouse wheel) instead of widening the panel.
+Treat that as a safety net, not a layout: lay out your tab for the panel's
+width. A `Label` never gets narrower than its text unless `autowrap = true`;
+a `RichTextLabel` with `fit_content_height = true` wraps on its own.
 
 ### Scopes
 

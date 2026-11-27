@@ -37,7 +37,7 @@ var _tm_registry = null
 # { tab, index, button, dot, panel, list, built, dirty }
 var _tm_entries := []
 var _tm_player_index := 0
-var _tm_scroll_remainder := 0.0
+var _tm_scroll_remainder := Vector2.ZERO
 var _tm_fit_width := -1.0
 var _tm_fit_base_font: Font = null
 var _tm_row_prepared := false   # Primary / Secondary are sized by _tm_fit_tab_labels()
@@ -149,7 +149,12 @@ func _tm_add_entry(tab: Dictionary, index: int, with_button: bool) -> void:
 
 	var panel := ScrollContainer.new()
 	panel.name = "TMPanel_" + _tm_node_safe(tab.id)
-	panel.scroll_horizontal_enabled = false
+	# Horizontal scrolling on, so the stats panel keeps the game's width: with it
+	# off, a ScrollContainer takes its content's full width as minimum width, and
+	# content wider than the panel would widen the whole stats panel (squeezing
+	# the shop, and jumping whenever the tab is switched). Content that fits fills
+	# the width as before; wider content gets a horizontal scroll bar.
+	panel.scroll_horizontal_enabled = true
 	panel.size_flags_horizontal = SIZE_EXPAND_FILL
 	panel.size_flags_vertical = SIZE_EXPAND_FILL
 	# Same height as the general + primary stats, so switching tabs doesn't resize the panel.
@@ -678,22 +683,28 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
-	# Right stick scrolls the shown tab for gamepad players. The game's helper
-	# reads the "rjoy_*" actions, applies the dead zone and handles the remapped
-	# device ids (per player in co-op); polling a raw device/axis does not work.
+	# Right stick scrolls the shown tab for gamepad players: up / down, and left /
+	# right when the content is wider than the panel. The game's helper reads the
+	# "rjoy_*" actions, applies the dead zone and handles the remapped device ids
+	# (per player in co-op); polling a raw device/axis does not work.
 	var entry = _tm_shown_entry()
 	if entry == null or not entry.panel.is_visible_in_tree():
 		return
-	var y: float = Utils.get_player_rjoy_vector(_tm_player_index).y
-	if y == 0.0:
-		_tm_scroll_remainder = 0.0
+	var stick: Vector2 = Utils.get_player_rjoy_vector(_tm_player_index)
+	if stick == Vector2.ZERO:
+		_tm_scroll_remainder = Vector2.ZERO
 		return
-	# scroll_vertical is an int: keep the fractional part so slow tilts still move.
-	_tm_scroll_remainder += y * TM_STICK_SCROLL_SPEED * delta
-	var step := int(_tm_scroll_remainder)
-	if step != 0:
-		entry.panel.scroll_vertical += step
-		_tm_scroll_remainder -= step
+	# scroll_vertical / scroll_horizontal are ints: keep the fractional part so
+	# slow tilts still move. The container clamps both to the content.
+	_tm_scroll_remainder += stick * TM_STICK_SCROLL_SPEED * delta
+	var step_x := int(_tm_scroll_remainder.x)
+	var step_y := int(_tm_scroll_remainder.y)
+	if step_x != 0:
+		entry.panel.scroll_horizontal += step_x
+		_tm_scroll_remainder.x -= step_x
+	if step_y != 0:
+		entry.panel.scroll_vertical += step_y
+		_tm_scroll_remainder.y -= step_y
 
 
 func set_focus_neighbours() -> void:

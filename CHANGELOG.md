@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased] – Fix: Stats panel keeps its width
+
+### Changed
+- Tab content wider than the stats panel no longer widens the panel. Before,
+  such a tab made the whole panel grow while it was shown (squeezing the shop
+  next to it, and the tab row's `<` `>` arrows came and went when switching
+  tabs). The panel now keeps the game's width; wider content gets a
+  horizontal scroll bar instead.
+- Right stick scrolls left / right too (only does something when the content
+  is wider than the panel). Shift + mouse wheel scrolls sideways.
+- README: new "Content width" section for tab authors.
+
 ## [1.0.0] - 2026-11-24 – First release
 - Registry in `mod_main.gd` (`/root/ModLoader/GriEd-TabManager`):
   `register_tab`, `unregister_tab`, `set_dot`, `get_dot`, `request_refresh`.

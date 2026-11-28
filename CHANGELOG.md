@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased] – Fix: Co-op tabs in the pause menu
+## [1.0.2] - 2026-11-28 – Fix: Co-op tabs in the pause menu
 
 ### Fixed
 - `SCOPE_COOP_PAGE` tabs were missing from the co-op pause menu: it shows the

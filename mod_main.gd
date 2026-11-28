@@ -25,7 +25,8 @@ const API_VERSION := 1
 
 # Solo: tab button. Co-op: a carousel page in each player's panel (that player's data).
 const SCOPE_PLAYER := 0
-# Solo: not shown. Co-op: a carousel page in each player's panel (team data).
+# Solo: not shown. Co-op: a carousel page in each player's panel (team data);
+# co-op screens with tab buttons instead of a carousel (pause menu): a tab button.
 const SCOPE_COOP_PAGE := 1
 
 const DOT_DEFAULT_COLOR := Color(0.92, 0.2, 0.2)

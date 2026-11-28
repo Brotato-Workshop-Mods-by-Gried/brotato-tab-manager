@@ -84,11 +84,13 @@ func _ready() -> void:
 
 # --- Entries -----------------------------------------------------------------
 
-# Solo panel: one tab button per available SCOPE_PLAYER tab.
+# Panel with tab buttons: one button per available SCOPE_PLAYER tab. Co-op
+# screens that show tab buttons instead of a carousel (the pause menu) also get
+# the SCOPE_COOP_PAGE tabs.
 func _tm_add_button_entries() -> void:
 	var index := TM_FIRST_TAB
 	for tab in _tm_registry.get_available_tabs():
-		if tab.scope == _tm_registry.SCOPE_PLAYER:
+		if tab.scope == _tm_registry.SCOPE_PLAYER or (tab.scope == _tm_registry.SCOPE_COOP_PAGE and RunData.is_coop_run):
 			_tm_add_entry(tab, index, true)
 			index += 1
 	# Untouched while a panel never had extra tabs. Once it had some, keep fitting

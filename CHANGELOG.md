@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] – Fix: Co-op tabs in the pause menu
+
+### Fixed
+- `SCOPE_COOP_PAGE` tabs were missing from the co-op pause menu: it shows the
+  stats with tab buttons (and a player selector) instead of a carousel, and
+  tab buttons were only made for `SCOPE_PLAYER` tabs. In co-op they now get a
+  tab button there too.
+
 ## [1.0.1] - 2026-11-27 – Fix: Stats panel keeps its width
 
 ### Changed

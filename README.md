@@ -77,7 +77,7 @@ a `RichTextLabel` with `fit_content_height = true` wraps on its own.
 | Scope | Solo | Co-op |
 |---|---|---|
 | `SCOPE_PLAYER` | tab button | page in each player's carousel, with that player's data |
-| `SCOPE_COOP_PAGE` | not shown | page in each player's carousel, for team values (`player_index` is the carousel's player) |
+| `SCOPE_COOP_PAGE` | not shown | page in each player's carousel, for team values (`player_index` is the carousel's player). Co-op screens that show tab buttons instead of a carousel (the pause menu) get a tab button (`player_index` = the player shown there) |
 
 ### Other calls
 

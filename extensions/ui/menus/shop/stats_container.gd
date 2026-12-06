@@ -609,6 +609,7 @@ func _tm_tab_label_width(button: Button, font: Font) -> float:
 
 func update_tab(tab: int) -> void:
 	var entry = _tm_entry_for_index(tab)
+	_tm_rescue_focus(_tm_button_for_index(tab))
 	if entry == null:
 		_tm_hide_panels()
 		.update_tab(tab)
@@ -640,6 +641,34 @@ func update_tab(tab: int) -> void:
 	set_focus_neighbours()
 	_tm_sync_seen()
 	call_deferred("_tm_scroll_to_selected")
+
+
+# Solo screens use Godot's own focus. A focused control (e.g. a focusable row
+# of a tab) whose panel gets hidden loses the focus and nothing has it any
+# more: the d-pad then does nothing until the menu is closed and reopened.
+# Move the focus to the tab button first, like the game does for its Primary
+# stats (stats_container.gd › update_tab). Co-op moves focus with the
+# FocusEmulator and is not affected.
+func _tm_rescue_focus(button: Control) -> void:
+	var focus_owner = get_focus_owner()
+	if focus_owner == null or button == null or not button.is_visible_in_tree():
+		return
+	for entry in _tm_entries:
+		if entry.panel.is_a_parent_of(focus_owner) and not entry.panel.is_a_parent_of(button):
+			button.grab_focus()
+			return
+
+
+# Tab button of a tab index (PRIMARY, SECONDARY or one of ours), or null.
+func _tm_button_for_index(tab: int) -> Control:
+	if tab == Tab.PRIMARY:
+		return _primary_tab
+	if tab == Tab.SECONDARY:
+		return _secondary_tab
+	var entry = _tm_entry_for_index(tab)
+	if entry == null:
+		return null
+	return entry.button
 
 
 func _tm_hide_panels() -> void:
@@ -683,6 +712,10 @@ func _input(event: InputEvent) -> void:
 		index = 0
 	var target: int = order[(index + step + order.size()) % order.size()]
 	var base_result: int = Tab.SECONDARY if focused_tab == Tab.PRIMARY else Tab.PRIMARY
+
+	# The base _input() below switches to PRIMARY right away and hides our
+	# panel: move the focus out of it first, onto the target's tab button.
+	_tm_rescue_focus(_tm_button_for_index(target))
 
 	if target != base_result:
 		call_deferred("update_tab", target)

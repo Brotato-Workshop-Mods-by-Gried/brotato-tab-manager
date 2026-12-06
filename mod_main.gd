@@ -1,6 +1,6 @@
 extends Node
 
-# Tab Manager for Brotato (1.2.0.4)
+# Tab Manager for Brotato (1.2.0.4 – 1.2.0.6)
 # Base mod for extra tabs in the stats panel (ui/menus/shop/stats_container.gd:
 # shop, level-up screen, pause menu, end of run). Other mods register their tabs
 # here; the stats_container extension draws them.
@@ -85,7 +85,11 @@ func register_tab(definition: Dictionary) -> bool:
 		tab.title = tab.label
 	tab.icon = _as_texture(tab.icon)
 	if typeof(tab.dot) == TYPE_BOOL:
-		tab.dot = {} if tab.dot else null  # `dot = true` = default dot
+		# `dot = true` = default dot, `dot = false` = no dot
+		if tab.dot:
+			tab.dot = {}
+		else:
+			tab.dot = null
 	elif tab.dot != null and not (tab.dot is Dictionary):
 		tab.dot = null
 	if tab.dot != null:

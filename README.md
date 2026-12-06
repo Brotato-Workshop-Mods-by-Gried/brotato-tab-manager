@@ -101,6 +101,11 @@ the row scrolls (arrows, mouse wheel, and it follows focus / L1-R1). A tab with
 a "new" dot that is scrolled out of view shows the dot on the arrow instead.
 Panels that never get an extra tab keep the game's row untouched.
 
+Tab content may contain focusable controls (e.g. rows a gamepad moves
+through). When the tab is switched with R1 / L1 while one of them has the
+focus, Tab Manager moves the focus to the new tab's button first, like the
+game does for its Primary stats, so the controller keeps working in solo.
+
 ## Notes
 
 - Everything the mod adds is prefixed `tm_` / `TM_`.

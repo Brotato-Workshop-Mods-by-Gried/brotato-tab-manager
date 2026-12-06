@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.4] - 2026-12-06 – Fix: Controller focus lost when switching tabs
+
+### Fixed
+- Solo: with a focusable row of a mod tab selected (d-pad), switching tabs
+  with R1 / L1 lost the focus and the menu no longer reacted to the
+  controller until it was closed and reopened. The focus now moves to the new
+  tab's button, like the game does for its Primary stats.
+
+### Changed
+- `register_tab`: `dot = true / false` handled without a ternary (no
+  `warning-ignore` needed).
+
 ## [1.0.3] - 2026-12-06 – Fix: Mouse wheel in the co-op shop, game 1.2.0.6
 
 ### Changed

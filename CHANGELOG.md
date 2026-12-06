@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased] – Game 1.2.0.6 support
+## [1.0.3] - 2026-12-06 – Fix: Mouse wheel in the co-op shop, game 1.2.0.6
 
 ### Changed
 - Checked against game 1.2.0.6 and supports it.

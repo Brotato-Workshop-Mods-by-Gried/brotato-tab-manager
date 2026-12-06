@@ -5,7 +5,7 @@ menu, end of run). It adds nothing visible on its own: other mods register
 their tabs through it, so several mods can add tabs without fighting over the
 stats panel.
 
-- Game 1.2.0.4, ModLoader 6.3.0
+- Game 1.2.0.4 – 1.2.0.6, ModLoader 6.3.0
 - Solo: one tab button per tab after **Primary / Secondary**, with icon,
   hover label, auto-fitted Primary/Secondary labels, L1/R1 cycling and
   right-stick scrolling.

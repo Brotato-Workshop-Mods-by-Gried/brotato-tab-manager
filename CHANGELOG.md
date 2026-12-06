@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] – Game 1.2.0.6 support
+
+### Changed
+- Checked against game 1.2.0.6 and supports it.
+- `compatible_game_version`: added 1.2.0.5 and 1.2.0.6.
+
+### Fixed
+- Co-op shop: the mouse wheel didn't scroll a tab's carousel page
+  (Shift + wheel: sideways).
+
 ## [1.0.2] - 2026-11-28 – Fix: Co-op tabs in the pause menu
 
 ### Fixed

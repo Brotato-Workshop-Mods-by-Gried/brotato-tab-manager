@@ -24,6 +24,7 @@ const TM_TAB_MIN_FONT_SIZE := 16     # Primary / Secondary never shrink below th
 const TM_DOT_SIZE := 18              # px, "new" dot
 const TM_DOT_BORDER_INSET := 4       # px, text tabs: dot center this far in from the corner, on the rounded border
 const TM_STICK_SCROLL_SPEED := 900.0
+const TM_MOUSE_SCROLL_STEP := 70.0   # px per wheel notch, same as the game's item descriptions
 const TM_STATS_SCENE := "res://ui/menus/shop/stats_container.tscn"
 const TM_PAGE_COPY_PROPS := [
 	"anchor_left", "anchor_top", "anchor_right", "anchor_bottom",
@@ -657,6 +658,9 @@ func _input(event: InputEvent) -> void:
 	# level) and always does PRIMARY -> SECONDARY, anything else -> PRIMARY.
 	# It can't be suppressed, so when its result differs from the tab we want,
 	# we correct it with a deferred update_tab() once it has run.
+	if event is InputEventMouseButton:
+		_tm_handle_mouse_wheel(event)
+		return
 	if not show_buttons or _tm_button_count() == 0:
 		return
 	if not event is InputEventJoypadButton:
@@ -682,6 +686,46 @@ func _input(event: InputEvent) -> void:
 
 	if target != base_result:
 		call_deferred("update_tab", target)
+
+
+# Mouse wheel over the shown tab scrolls it (Shift + wheel: sideways).
+# Done here instead of relying on the ScrollContainer's own GUI input: the
+# co-op shop lays an empty full-size MarginContainer over each player's column
+# (coop_shop_player_container.tscn › MarginContainer2), which takes every mouse
+# event there, so the wheel never reaches the tab. The game scrolls its item
+# descriptions from _input() for the same reason (item_description.gd).
+# Handled only when the tab actually moved, so a tab already at its end lets
+# the wheel through to whatever else wants it.
+func _tm_handle_mouse_wheel(event: InputEventMouseButton) -> void:
+	if not event.pressed:
+		return
+	var direction := 0
+	if event.button_index == BUTTON_WHEEL_UP:
+		direction = -1
+	elif event.button_index == BUTTON_WHEEL_DOWN:
+		direction = 1
+	else:
+		return
+
+	var entry = _tm_shown_entry()
+	if entry == null or not entry.panel.is_visible_in_tree():
+		return
+	var panel: ScrollContainer = entry.panel
+	if not panel.get_global_rect().has_point(panel.get_global_mouse_position()):
+		return
+
+	var step := int(direction * TM_MOUSE_SCROLL_STEP)
+	var moved := false
+	if event.shift:
+		var before_x: int = panel.scroll_horizontal
+		panel.scroll_horizontal += step
+		moved = panel.scroll_horizontal != before_x
+	else:
+		var before_y: int = panel.scroll_vertical
+		panel.scroll_vertical += step
+		moved = panel.scroll_vertical != before_y
+	if moved:
+		get_tree().set_input_as_handled()
 
 
 func _process(delta: float) -> void:

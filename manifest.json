@@ -7,13 +7,25 @@
 	"dependencies": [],
 	"extra": {
 		"godot": {
-			"authors": ["GriEd"],
+			"authors": [
+				"GriEd"
+			],
 			"optional_dependencies": [],
-			"compatible_game_version": ["1.2.0.4"],
-			"compatible_mod_loader_version": ["6.3.0"],
+			"compatible_game_version": [
+				"1.2.0.4",
+				"1.2.0.5",
+				"1.2.0.6"
+			],
+			"compatible_mod_loader_version": [
+				"6.3.0"
+			],
 			"incompatibilities": [],
 			"load_before": [],
-			"tags": ["UI", "QoL", "Library"],
+			"tags": [
+				"UI",
+				"QoL",
+				"Library"
+			],
 			"config_schema": {},
 			"description_rich": "",
 			"image": null
